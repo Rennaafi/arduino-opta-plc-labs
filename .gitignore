@@ -1,0 +1,10 @@
+# Arduino PLC IDE auto-backups & build/workspace artifacts
+PreviousVersions/
+*.ZIP
+*.zip
+*.imgx
+*.wkpx
+
+# OS metadata
+Thumbs.db
+.DS_Store

@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" width="920" height="380">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111111"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#666666"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas & Frame -->
+  <rect x="0" y="0" width="920" height="380" fill="#FFFFFF"/>
+  <rect x="1" y="1" width="918" height="378" fill="none" stroke="#CCCCCC" stroke-width="1"/>
+
+  <!-- Title Strip -->
+  <rect x="1" y="1" width="918" height="36" fill="#F7F7F7"/>
+  <line x1="1" y1="37" x2="919" y2="37" stroke="#E0E0E0" stroke-width="1"/>
+  <text x="20" y="24" font-family="Consolas, Menlo, monospace" font-size="13" font-weight="bold" fill="#111111">FIG 01 // ARDUINO OPTA — IEC 61131-3 SCAN CYCLE &amp; I/O ARCHITECTURE</text>
+  <text x="900" y="24" text-anchor="end" font-family="Consolas, Menlo, monospace" font-size="11" fill="#666666">TARGET: ARMThumb2_VFP2</text>
+
+  <!-- Left Panel: Inputs -->
+  <rect x="28" y="68" width="200" height="272" fill="#F7F7F7" stroke="#111111" stroke-width="1.5"/>
+  <text x="128" y="92" text-anchor="middle" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="bold" fill="#111111">FIELD / PANEL INPUTS</text>
+  <line x1="44" y1="102" x2="212" y2="102" stroke="#E0E0E0" stroke-width="1"/>
+
+  <rect x="46" y="130" width="164" height="72" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+  <text x="128" y="156" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="13" font-weight="bold" fill="#111111">USER</text>
+  <text x="128" y="174" text-anchor="middle" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#666666">Onboard Pushbutton</text>
+  <text x="128" y="190" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="10" fill="#666666">TYPE: BOOL (%IX)</text>
+
+  <rect x="46" y="226" width="164" height="86" fill="#FFFFFF" stroke="#CCCCCC" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="128" y="252" text-anchor="middle" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="bold" fill="#666666">PROCESS IMAGE</text>
+  <text x="128" y="272" text-anchor="middle" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#666666">Sampled once at start</text>
+  <text x="128" y="288" text-anchor="middle" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#666666">of every Fast scan</text>
+
+  <!-- Center Panel: CPU Scan Cycle -->
+  <rect x="278" y="68" width="364" height="272" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+  <rect x="278" y="68" width="364" height="30" fill="#111111"/>
+  <text x="460" y="88" text-anchor="middle" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF">ARDUINO OPTA CPU — FAST TASK</text>
+
+  <!-- Stage 1 -->
+  <rect x="306" y="118" width="136" height="58" fill="#F7F7F7" stroke="#111111" stroke-width="1.2"/>
+  <text x="374" y="142" text-anchor="middle" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="bold" fill="#111111">1. READ INPUTS</text>
+  <text x="374" y="160" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="10" fill="#666666">Latch USER state</text>
+
+  <!-- Stage 2 -->
+  <rect x="478" y="118" width="136" height="58" fill="#F7F7F7" stroke="#111111" stroke-width="1.2"/>
+  <text x="546" y="142" text-anchor="middle" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="bold" fill="#111111">2. EXECUTE ST</text>
+  <text x="546" y="160" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="10" fill="#666666">Run main / POUs</text>
+
+  <!-- Stage 3 -->
+  <rect x="478" y="216" width="136" height="58" fill="#F7F7F7" stroke="#111111" stroke-width="1.2"/>
+  <text x="546" y="240" text-anchor="middle" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="bold" fill="#111111">3. WRITE OUTPUTS</text>
+  <text x="546" y="258" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="10" fill="#666666">Update LEDs / Relays</text>
+
+  <!-- Stage 4 -->
+  <rect x="306" y="216" width="136" height="58" fill="#F7F7F7" stroke="#111111" stroke-width="1.2"/>
+  <text x="374" y="240" text-anchor="middle" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="bold" fill="#111111">4. HOUSEKEEPING</text>
+  <text x="374" y="258" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="10" fill="#666666">Watch / Comms / Next</text>
+
+  <!-- Cycle Arrows -->
+  <line x1="442" y1="147" x2="472" y2="147" stroke="#111111" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="546" y1="176" x2="546" y2="210" stroke="#111111" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="478" y1="245" x2="448" y2="245" stroke="#111111" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="374" y1="216" x2="374" y2="182" stroke="#111111" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <text x="460" y="314" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="11" fill="#666666">Deterministic Cyclic Execution (IEC 61131-3)</text>
+
+  <!-- Right Panel: Outputs -->
+  <rect x="692" y="68" width="200" height="272" fill="#F7F7F7" stroke="#111111" stroke-width="1.5"/>
+  <text x="792" y="92" text-anchor="middle" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="bold" fill="#111111">CONTROLLER OUTPUTS</text>
+  <line x1="708" y1="102" x2="876" y2="102" stroke="#E0E0E0" stroke-width="1"/>
+
+  <rect x="710" y="122" width="164" height="84" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+  <text x="792" y="144" text-anchor="middle" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="bold" fill="#111111">RGB STATUS LED</text>
+  <text x="792" y="166" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="12" fill="#111111">RED | GREEN | BLUE</text>
+  <text x="792" y="188" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="10" fill="#666666">TYPE: BOOL (%QX)</text>
+
+  <rect x="710" y="224" width="164" height="92" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+  <text x="792" y="246" text-anchor="middle" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="bold" fill="#111111">CHANNEL INDICATORS</text>
+  <text x="792" y="268" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="12" fill="#111111">L1  L2  L3  L4</text>
+  <text x="792" y="290" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="10" fill="#666666">TYPE: BOOL (%QX)</text>
+
+  <!-- External Arrows -->
+  <line x1="228" y1="166" x2="272" y2="166" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="642" y1="245" x2="686" y2="245" stroke="#111111" stroke-width="1.8" marker-end="url(#arrow)"/>
+</svg>

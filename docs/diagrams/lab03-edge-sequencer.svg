@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 460" width="920" height="460">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111111"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas & Frame -->
+  <rect x="0" y="0" width="920" height="460" fill="#FFFFFF"/>
+  <rect x="1" y="1" width="918" height="458" fill="none" stroke="#CCCCCC" stroke-width="1"/>
+
+  <!-- Title Strip -->
+  <rect x="1" y="1" width="918" height="36" fill="#F7F7F7"/>
+  <line x1="1" y1="37" x2="919" y2="37" stroke="#E0E0E0" stroke-width="1"/>
+  <text x="20" y="24" font-family="Consolas, Menlo, monospace" font-size="13" font-weight="bold" fill="#111111">FIG 04 // LAB 03 — RISING-EDGE DETECTOR &amp; FINITE STATE SEQUENCER</text>
+  <text x="900" y="24" text-anchor="end" font-family="Consolas, Menlo, monospace" font-size="11" fill="#666666">03-edge-triggered-sequencer</text>
+
+  <!-- Top Panel: Timing Waveform -->
+  <text x="28" y="62" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="bold" fill="#111111">A. RISING-EDGE DETECTION TIMING (ONE-SCAN PULSE)</text>
+
+  <!-- Scan Grid T0..T7 -->
+  <g stroke="#E0E0E0" stroke-width="1" stroke-dasharray="3,3">
+    <line x1="250" y1="74" x2="250" y2="236"/>
+    <line x1="330" y1="74" x2="330" y2="236"/>
+    <line x1="410" y1="74" x2="410" y2="236"/>
+    <line x1="490" y1="74" x2="490" y2="236"/>
+    <line x1="570" y1="74" x2="570" y2="236"/>
+    <line x1="650" y1="74" x2="650" y2="236"/>
+    <line x1="730" y1="74" x2="730" y2="236"/>
+    <line x1="810" y1="74" x2="810" y2="236"/>
+  </g>
+  <g font-family="Consolas, Menlo, monospace" font-size="10" fill="#666666" text-anchor="middle">
+    <text x="290" y="84">T0</text>
+    <text x="370" y="84">T1</text>
+    <text x="450" y="84">T2</text>
+    <text x="530" y="84">T3</text>
+    <text x="610" y="84">T4</text>
+    <text x="690" y="84">T5</text>
+    <text x="770" y="84">T6</text>
+    <text x="850" y="84">T7</text>
+  </g>
+
+  <!-- Signal 1: USER -->
+  <text x="28" y="122" font-family="Consolas, Menlo, monospace" font-size="12" font-weight="bold" fill="#111111">USER</text>
+  <text x="28" y="136" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10" fill="#666666">Button input</text>
+  <polyline points="250,134 330,134 330,104 650,104 650,134 890,134" fill="none" stroke="#111111" stroke-width="2"/>
+
+  <!-- Signal 2: LAST_USER -->
+  <text x="28" y="172" font-family="Consolas, Menlo, monospace" font-size="12" font-weight="bold" fill="#111111">LAST_USER</text>
+  <text x="28" y="186" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10" fill="#666666">1-scan delay</text>
+  <polyline points="250,184 410,184 410,154 730,154 730,184 890,184" fill="none" stroke="#666666" stroke-width="1.8"/>
+
+  <!-- Signal 3: RISING_EDGE -->
+  <text x="28" y="222" font-family="Consolas, Menlo, monospace" font-size="12" font-weight="bold" fill="#111111">pos := pos + 1</text>
+  <text x="28" y="236" font-family="Consolas, Menlo, monospace" font-size="10" fill="#666666">USER AND NOT LAST_USER</text>
+  <rect x="330" y="204" width="80" height="30" fill="#E0E0E0"/>
+  <polyline points="250,234 330,234 330,204 410,204 410,234 890,234" fill="none" stroke="#111111" stroke-width="2"/>
+  <text x="370" y="223" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="10" font-weight="bold" fill="#111111">+1</text>
+
+  <!-- Divider -->
+  <line x1="28" y1="260" x2="892" y2="260" stroke="#E0E0E0" stroke-width="1"/>
+
+  <!-- Bottom Panel: State Machine -->
+  <text x="28" y="284" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="bold" fill="#111111">B. SEQUENCER STATE MACHINE (pos : INT)</text>
+
+  <!-- State 0 -->
+  <rect x="36" y="310" width="132" height="66" fill="#F7F7F7" stroke="#111111" stroke-width="1.5"/>
+  <text x="102" y="336" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="13" font-weight="bold" fill="#111111">pos = 0</text>
+  <text x="102" y="356" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="11" fill="#666666">IDLE (ALL OFF)</text>
+
+  <!-- State 1 -->
+  <rect x="214" y="310" width="132" height="66" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+  <text x="280" y="336" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="13" font-weight="bold" fill="#111111">pos = 1</text>
+  <text x="280" y="356" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="11" fill="#111111">L1 := TRUE</text>
+
+  <!-- State 2 -->
+  <rect x="392" y="310" width="132" height="66" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+  <text x="458" y="336" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="13" font-weight="bold" fill="#111111">pos = 2</text>
+  <text x="458" y="356" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="11" fill="#111111">L2 := TRUE</text>
+
+  <!-- State 3 -->
+  <rect x="570" y="310" width="132" height="66" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+  <text x="636" y="336" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="13" font-weight="bold" fill="#111111">pos = 3</text>
+  <text x="636" y="356" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="11" fill="#111111">L3 := TRUE</text>
+
+  <!-- State 4 / >4 -->
+  <rect x="748" y="310" width="136" height="66" fill="#F7F7F7" stroke="#111111" stroke-width="1.5"/>
+  <text x="816" y="336" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="13" font-weight="bold" fill="#111111">pos = 4 / &gt;4</text>
+  <text x="816" y="356" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="11" fill="#666666">Wrap to pos := 0</text>
+
+  <!-- Forward Arrows -->
+  <line x1="168" y1="343" x2="208" y2="343" stroke="#111111" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="346" y1="343" x2="386" y2="343" stroke="#111111" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="524" y1="343" x2="564" y2="343" stroke="#111111" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="702" y1="343" x2="742" y2="343" stroke="#111111" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Wrap-around Arrow -->
+  <path d="M 816 376 L 816 416 L 102 416 L 102 382" fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="460" y="434" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="11" fill="#666666">On every scan end: LAST_USER := USER;  (all L1..L4 cleared at top of scan)</text>
+</svg>

@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" width="920" height="380">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111111"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas & Frame -->
+  <rect x="0" y="0" width="920" height="380" fill="#FFFFFF"/>
+  <rect x="1" y="1" width="918" height="378" fill="none" stroke="#CCCCCC" stroke-width="1"/>
+
+  <!-- Title Strip -->
+  <rect x="1" y="1" width="918" height="36" fill="#F7F7F7"/>
+  <line x1="1" y1="37" x2="919" y2="37" stroke="#E0E0E0" stroke-width="1"/>
+  <text x="20" y="24" font-family="Consolas, Menlo, monospace" font-size="13" font-weight="bold" fill="#111111">FIG 03 // LAB 02 — CONDITIONAL STRUCTURED TEXT I/O ROUTING</text>
+  <text x="900" y="24" text-anchor="end" font-family="Consolas, Menlo, monospace" font-size="11" fill="#666666">02-structured-text-io</text>
+
+  <!-- Left: Flowchart -->
+  <rect x="110" y="56" width="260" height="54" fill="#F7F7F7" stroke="#111111" stroke-width="1.5"/>
+  <text x="240" y="77" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="11" font-weight="bold" fill="#111111">GREEN := TRUE; RED := FALSE;</text>
+  <text x="240" y="96" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="11" font-weight="bold" fill="#111111">BLUE := USER;</text>
+
+  <line x1="240" y1="110" x2="240" y2="136" stroke="#111111" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Decision Diamond -->
+  <polygon points="240,142 330,182 240,222 150,182" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+  <text x="240" y="186" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="12" font-weight="bold" fill="#111111">USER = TRUE?</text>
+
+  <!-- True Branch (Left) -->
+  <line x1="150" y1="182" x2="108" y2="182" stroke="#111111" stroke-width="1.5"/>
+  <line x1="108" y1="182" x2="108" y2="250" stroke="#111111" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="128" y="174" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="11" font-weight="bold" fill="#111111">TRUE</text>
+
+  <rect x="28" y="256" width="160" height="62" fill="#F7F7F7" stroke="#111111" stroke-width="1.5"/>
+  <text x="108" y="282" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="11" font-weight="bold" fill="#111111">L1 := TRUE;  L2 := TRUE;</text>
+  <text x="108" y="301" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="11" fill="#666666">L3 := FALSE; L4 := FALSE;</text>
+
+  <!-- False Branch (Right) -->
+  <line x1="330" y1="182" x2="372" y2="182" stroke="#111111" stroke-width="1.5"/>
+  <line x1="372" y1="182" x2="372" y2="250" stroke="#111111" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="352" y="174" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="11" font-weight="bold" fill="#111111">FALSE</text>
+
+  <rect x="292" y="256" width="160" height="62" fill="#F7F7F7" stroke="#111111" stroke-width="1.5"/>
+  <text x="372" y="282" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="11" font-weight="bold" fill="#111111">L3 := TRUE;  L4 := TRUE;</text>
+  <text x="372" y="301" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="11" fill="#666666">L1 := FALSE; L2 := FALSE;</text>
+
+  <text x="240" y="350" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="11" fill="#666666">Evaluated every Fast scan</text>
+
+  <!-- Vertical Divider -->
+  <line x1="486" y1="56" x2="486" y2="354" stroke="#E0E0E0" stroke-width="1"/>
+
+  <!-- Right: Truth Table -->
+  <text x="514" y="80" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="bold" fill="#111111">OUTPUT TRUTH TABLE</text>
+  <text x="514" y="98" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#666666">1 = TRUE (ON)  |  0 = FALSE (OFF)</text>
+
+  <!-- Table Header -->
+  <rect x="514" y="116" width="376" height="34" fill="#111111"/>
+  <text x="542" y="138" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="11" font-weight="bold" fill="#FFFFFF">USER</text>
+  <text x="594" y="138" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="11" font-weight="bold" fill="#FFFFFF">GRN</text>
+  <text x="640" y="138" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="11" font-weight="bold" fill="#FFFFFF">RED</text>
+  <text x="686" y="138" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="11" font-weight="bold" fill="#FFFFFF">BLU</text>
+  <text x="734" y="138" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="11" font-weight="bold" fill="#FFFFFF">L1</text>
+  <text x="778" y="138" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="11" font-weight="bold" fill="#FFFFFF">L2</text>
+  <text x="822" y="138" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="11" font-weight="bold" fill="#FFFFFF">L3</text>
+  <text x="866" y="138" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="11" font-weight="bold" fill="#FFFFFF">L4</text>
+
+  <!-- Row 1: USER = 0 -->
+  <rect x="514" y="150" width="376" height="40" fill="#F7F7F7" stroke="#E0E0E0" stroke-width="1"/>
+  <text x="542" y="175" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="12" font-weight="bold" fill="#111111">0</text>
+  <text x="594" y="175" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="12" fill="#111111">1</text>
+  <text x="640" y="175" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="12" fill="#666666">0</text>
+  <text x="686" y="175" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="12" fill="#666666">0</text>
+  <text x="734" y="175" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="12" fill="#666666">0</text>
+  <text x="778" y="175" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="12" fill="#666666">0</text>
+  <text x="822" y="175" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="12" font-weight="bold" fill="#111111">1</text>
+  <text x="866" y="175" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="12" font-weight="bold" fill="#111111">1</text>
+
+  <!-- Row 2: USER = 1 -->
+  <rect x="514" y="190" width="376" height="40" fill="#FFFFFF" stroke="#E0E0E0" stroke-width="1"/>
+  <text x="542" y="215" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="12" font-weight="bold" fill="#111111">1</text>
+  <text x="594" y="215" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="12" fill="#111111">1</text>
+  <text x="640" y="215" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="12" fill="#666666">0</text>
+  <text x="686" y="215" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="12" font-weight="bold" fill="#111111">1</text>
+  <text x="734" y="215" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="12" font-weight="bold" fill="#111111">1</text>
+  <text x="778" y="215" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="12" font-weight="bold" fill="#111111">1</text>
+  <text x="822" y="215" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="12" fill="#666666">0</text>
+  <text x="866" y="215" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="12" fill="#666666">0</text>
+
+  <!-- Note Box -->
+  <rect x="514" y="256" width="376" height="62" fill="#F7F7F7" stroke="#CCCCCC" stroke-width="1"/>
+  <text x="530" y="280" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="bold" fill="#111111">BEHAVIOR SUMMARY</text>
+  <text x="530" y="298" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#666666">BLUE mirrors USER directly; L1/L2 and L3/L4</text>
+  <text x="530" y="312" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#666666">operate as complementary output pairs.</text>
+</svg>
