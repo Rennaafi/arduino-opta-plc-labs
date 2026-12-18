@@ -1,6 +1,6 @@
-# Arduino Opta PLC Labs (IEC 61131-3 Structured Text)
+# Arduino Opta PLC Labs (IEC 61131-3)
 
-Hands-on controls and automation exercises targeting the **Arduino Opta** micro-PLC using **IEC 61131-3 Structured Text (ST)** in **Arduino PLC IDE**. Each lab builds progressively from basic scan-cycle execution to conditional I/O routing and edge-triggered state sequencing.
+Hands-on controls and automation exercises targeting the **Arduino Opta** micro-PLC using **IEC 61131-3 Structured Text (ST)** and **Ladder Diagram (LD)** in **Arduino PLC IDE**. Each lab builds progressively from basic scan-cycle execution to conditional I/O routing, edge-triggered state sequencing, ladder logic, and relay toggle control.
 
 ---
 
@@ -11,7 +11,7 @@ Hands-on controls and automation exercises targeting the **Arduino Opta** micro-
 | **Target Hardware** | Arduino Opta |
 | **Runtime Target** | `ARMThumb2_VFP2` |
 | **IDE** | Arduino PLC IDE |
-| **Language** | IEC 61131-3 Structured Text (`ST`) |
+| **Languages** | IEC 61131-3 Structured Text (`ST`) & Ladder Diagram (`LD`) |
 | **Execution Task** | `Fast` (Cyclic Scan) |
 
 ---
@@ -33,14 +33,20 @@ The Arduino Opta executes user logic deterministically in a continuous **Read In
 │       ├── plc-scan-cycle.svg
 │       ├── lab01-scan-counter.svg
 │       ├── lab02-conditional-io.svg
-│       └── lab03-edge-sequencer.svg
+│       ├── lab03-edge-sequencer.svg
+│       ├── lab04-ladder-sequencer.svg
+│       └── lab05-wiring-toggle.svg
 ├── labs/
 │   ├── 01-scan-cycle-counter/
 │   │   └── MyFirstProject.plcprj
 │   ├── 02-structured-text-io/
 │   │   └── FirstStructuredText.plcprj
-│   └── 03-edge-triggered-sequencer/
-│       └── FirstStructureProject.1.plcprj
+│   ├── 03-edge-triggered-sequencer/
+│   │   └── FirstStructureProject.1.plcprj
+│   ├── 04-ladder-diagram-sequencer/
+│   │   └── LadderDiagram.plcprj
+│   └── 05-wiring-schematics-toggle/
+│       └── IntroToEWiringAndSchematics.plcprj
 ├── .gitignore
 └── README.md
 ```
@@ -52,6 +58,8 @@ The Arduino Opta executes user logic deterministically in a continuous **Read In
 | **Lab 01** | [`labs/01-scan-cycle-counter`](labs/01-scan-cycle-counter) | Scan-cycle counter (`cnt`) & static status LED output |
 | **Lab 02** | [`labs/02-structured-text-io`](labs/02-structured-text-io) | Conditional `IF / ELSIF` branching & complementary I/O pairs |
 | **Lab 03** | [`labs/03-edge-triggered-sequencer`](labs/03-edge-triggered-sequencer) | Rising-edge detection (`USER AND NOT LAST_USER`) & `pos` state sequencer |
+| **Lab 04** | [`labs/04-ladder-diagram-sequencer`](labs/04-ladder-diagram-sequencer) | IEC 61131-3 Ladder Diagram (`Ladder1`) re-implementation of the sequencer |
+| **Lab 05** | [`labs/05-wiring-schematics-toggle`](labs/05-wiring-schematics-toggle) | Edge-triggered toggle latch (`on_off`) driving `outlet` relay & `L1` |
 
 ---
 
@@ -150,6 +158,59 @@ ELSIF pos > 4 THEN
 END_IF;
 
 LAST_USER := USER;
+```
+
+---
+
+## Lab 04 — Ladder Diagram Sequencer (`04-ladder-diagram-sequencer`)
+
+Re-implements the rising-edge sequencer from Lab 03 using **IEC 61131-3 Ladder Diagram (`Ladder1`)** alongside `main`. Contacts, coils, and function blocks (`ADD`, `EQ`, `GT`, `MOVE`) are wired between the `L+` and `L-` power rails.
+
+![Lab 04 Ladder Diagram Sequencer](docs/diagrams/lab04-ladder-sequencer.svg)
+
+### Rung Summary (`Ladder1`)
+
+| Rungs | Elements | Function |
+| :--- | :--- | :--- |
+| **R1 – R2** | NC coil `GREEN`, NO coil `RED` | Latches `GREEN` status ON and `RED` OFF |
+| **R3** | Contact `USER` → Coil `BLUE` | Mirrors `USER` pushbutton to `BLUE` LED |
+| **R4** | NC coils `L1, L2, L3, L4` | Clears all channel indicators at top of scan |
+| **R5** | `USER` + `/LAST_USER` → `ADD(pos, 1)` | Increments `pos` once per rising edge |
+| **R6 – R10** | `EQ(pos, 1..4)` → `L1..L4` | Energizes the indicator matching `pos` |
+| **R11** | `GT(pos, ...)` → `MOVE(0 -> pos)` | Wraps `pos` back to `0` |
+
+---
+
+## Lab 05 — Wiring & Schematics Toggle Controller (`05-wiring-schematics-toggle`)
+
+Implements a latching toggle switch for a physical relay output (`outlet`, mapped in `I_O_mappings_RelayOut`) and channel indicator `L1`. Each rising edge on `switch` inverts `on_off`, while `BLUE` mirrors the live `switch` state.
+
+![Lab 05 Wiring & Schematics Toggle](docs/diagrams/lab05-wiring-toggle.svg)
+
+### Variables
+- `switch : BOOL` — Field switch / pushbutton input.
+- `last_switch : BOOL` — Previous scan state for rising-edge detection.
+- `on_off : BOOL` — Internal toggle latch state.
+- `outlet : BOOL` — Relay output (`I_O_mappings_RelayOut`).
+- `L1, BLUE : BOOL` — Channel and status LED indicators.
+
+### Structured Text (`main`)
+
+```iecst
+L1 := outlet;
+BLUE := switch;
+
+IF switch AND NOT last_Switch THEN
+	IF on_off THEN
+		on_off :=FALSE;
+	ELSE
+		on_off := TRUE;
+	END_IF;
+END_IF;
+
+outlet := on_off;
+
+last_switch := switch;
 ```
 
 ---

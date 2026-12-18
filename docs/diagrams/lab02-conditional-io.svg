@@ -1,94 +1,98 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" width="920" height="380">
   <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111111"/>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#111111"/>
     </marker>
   </defs>
 
-  <!-- Canvas & Frame -->
+  <!-- Canvas & Outer Border -->
   <rect x="0" y="0" width="920" height="380" fill="#FFFFFF"/>
-  <rect x="1" y="1" width="918" height="378" fill="none" stroke="#CCCCCC" stroke-width="1"/>
+  <rect x="1" y="1" width="918" height="378" fill="none" stroke="#D8D8D8" stroke-width="1"/>
 
-  <!-- Title Strip -->
-  <rect x="1" y="1" width="918" height="36" fill="#F7F7F7"/>
-  <line x1="1" y1="37" x2="919" y2="37" stroke="#E0E0E0" stroke-width="1"/>
-  <text x="20" y="24" font-family="Consolas, Menlo, monospace" font-size="13" font-weight="bold" fill="#111111">FIG 03 // LAB 02 — CONDITIONAL STRUCTURED TEXT I/O ROUTING</text>
-  <text x="900" y="24" text-anchor="end" font-family="Consolas, Menlo, monospace" font-size="11" fill="#666666">02-structured-text-io</text>
+  <!-- Editorial Double-Rule Header -->
+  <line x1="28" y1="20" x2="892" y2="20" stroke="#111111" stroke-width="1.2"/>
+  <line x1="28" y1="24" x2="892" y2="24" stroke="#888888" stroke-width="0.6"/>
+  <text x="28" y="44" font-family="Cambria, Georgia, 'Times New Roman', serif" font-size="14" fill="#111111"><tspan font-weight="bold">Figure 3.</tspan> <tspan font-style="italic">Lab 02 — Conditional Structured Text I/O Routing and Truth Table</tspan></text>
+  <text x="892" y="44" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, monospace" font-size="10.5" fill="#666666">02-structured-text-io</text>
+  <line x1="28" y1="54" x2="892" y2="54" stroke="#E0E0E0" stroke-width="0.8"/>
 
   <!-- Left: Flowchart -->
-  <rect x="110" y="56" width="260" height="54" fill="#F7F7F7" stroke="#111111" stroke-width="1.5"/>
-  <text x="240" y="77" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="11" font-weight="bold" fill="#111111">GREEN := TRUE; RED := FALSE;</text>
-  <text x="240" y="96" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="11" font-weight="bold" fill="#111111">BLUE := USER;</text>
+  <rect x="108" y="72" width="264" height="52" fill="#FAFAFA" stroke="#111111" stroke-width="1"/>
+  <text x="240" y="93" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, monospace" font-size="11" fill="#111111">GREEN := TRUE; RED := FALSE;</text>
+  <text x="240" y="111" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, monospace" font-size="11" fill="#111111">BLUE := USER;</text>
 
-  <line x1="240" y1="110" x2="240" y2="136" stroke="#111111" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="240" y1="124" x2="240" y2="148" stroke="#111111" stroke-width="1.2" marker-end="url(#arrow)"/>
 
   <!-- Decision Diamond -->
-  <polygon points="240,142 330,182 240,222 150,182" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
-  <text x="240" y="186" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="12" font-weight="bold" fill="#111111">USER = TRUE?</text>
+  <polygon points="240,154 328,192 240,230 152,192" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+  <text x="240" y="196" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, monospace" font-size="11.5" font-weight="bold" fill="#111111">USER = TRUE?</text>
 
   <!-- True Branch (Left) -->
-  <line x1="150" y1="182" x2="108" y2="182" stroke="#111111" stroke-width="1.5"/>
-  <line x1="108" y1="182" x2="108" y2="250" stroke="#111111" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <text x="128" y="174" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="11" font-weight="bold" fill="#111111">TRUE</text>
+  <line x1="152" y1="192" x2="108" y2="192" stroke="#111111" stroke-width="1.2"/>
+  <line x1="108" y1="192" x2="108" y2="252" stroke="#111111" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <text x="130" y="184" text-anchor="middle" font-family="Cambria, Georgia, 'Times New Roman', serif" font-size="11" font-style="italic" fill="#111111">True</text>
 
-  <rect x="28" y="256" width="160" height="62" fill="#F7F7F7" stroke="#111111" stroke-width="1.5"/>
-  <text x="108" y="282" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="11" font-weight="bold" fill="#111111">L1 := TRUE;  L2 := TRUE;</text>
-  <text x="108" y="301" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="11" fill="#666666">L3 := FALSE; L4 := FALSE;</text>
+  <rect x="28" y="258" width="160" height="58" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+  <text x="108" y="282" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, monospace" font-size="10.5" font-weight="bold" fill="#111111">L1 := TRUE;  L2 := TRUE;</text>
+  <text x="108" y="300" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, monospace" font-size="10.5" fill="#666666">L3 := FALSE; L4 := FALSE;</text>
 
   <!-- False Branch (Right) -->
-  <line x1="330" y1="182" x2="372" y2="182" stroke="#111111" stroke-width="1.5"/>
-  <line x1="372" y1="182" x2="372" y2="250" stroke="#111111" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <text x="352" y="174" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="11" font-weight="bold" fill="#111111">FALSE</text>
+  <line x1="328" y1="192" x2="372" y2="192" stroke="#111111" stroke-width="1.2"/>
+  <line x1="372" y1="192" x2="372" y2="252" stroke="#111111" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <text x="350" y="184" text-anchor="middle" font-family="Cambria, Georgia, 'Times New Roman', serif" font-size="11" font-style="italic" fill="#111111">False</text>
 
-  <rect x="292" y="256" width="160" height="62" fill="#F7F7F7" stroke="#111111" stroke-width="1.5"/>
-  <text x="372" y="282" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="11" font-weight="bold" fill="#111111">L3 := TRUE;  L4 := TRUE;</text>
-  <text x="372" y="301" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="11" fill="#666666">L1 := FALSE; L2 := FALSE;</text>
-
-  <text x="240" y="350" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="11" fill="#666666">Evaluated every Fast scan</text>
+  <rect x="292" y="258" width="160" height="58" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+  <text x="372" y="282" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, monospace" font-size="10.5" font-weight="bold" fill="#111111">L3 := TRUE;  L4 := TRUE;</text>
+  <text x="372" y="300" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, monospace" font-size="10.5" fill="#666666">L1 := FALSE; L2 := FALSE;</text>
 
   <!-- Vertical Divider -->
-  <line x1="486" y1="56" x2="486" y2="354" stroke="#E0E0E0" stroke-width="1"/>
+  <line x1="484" y1="72" x2="484" y2="334" stroke="#E0E0E0" stroke-width="0.8"/>
 
-  <!-- Right: Truth Table -->
-  <text x="514" y="80" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="bold" fill="#111111">OUTPUT TRUTH TABLE</text>
-  <text x="514" y="98" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#666666">1 = TRUE (ON)  |  0 = FALSE (OFF)</text>
+  <!-- Right: Booktabs-Style Truth Table -->
+  <text x="514" y="90" font-family="Cambria, Georgia, 'Times New Roman', serif" font-size="12.5" font-weight="bold" fill="#111111">Table 1. Output Truth Table</text>
+  <text x="514" y="108" font-family="Cambria, Georgia, 'Times New Roman', serif" font-size="11" font-style="italic" fill="#666666">1 = TRUE (energized)  |  0 = FALSE (de-energized)</text>
 
-  <!-- Table Header -->
-  <rect x="514" y="116" width="376" height="34" fill="#111111"/>
-  <text x="542" y="138" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="11" font-weight="bold" fill="#FFFFFF">USER</text>
-  <text x="594" y="138" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="11" font-weight="bold" fill="#FFFFFF">GRN</text>
-  <text x="640" y="138" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="11" font-weight="bold" fill="#FFFFFF">RED</text>
-  <text x="686" y="138" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="11" font-weight="bold" fill="#FFFFFF">BLU</text>
-  <text x="734" y="138" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="11" font-weight="bold" fill="#FFFFFF">L1</text>
-  <text x="778" y="138" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="11" font-weight="bold" fill="#FFFFFF">L2</text>
-  <text x="822" y="138" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="11" font-weight="bold" fill="#FFFFFF">L3</text>
-  <text x="866" y="138" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="11" font-weight="bold" fill="#FFFFFF">L4</text>
+  <!-- Top Rule -->
+  <line x1="514" y1="124" x2="892" y2="124" stroke="#111111" stroke-width="1.4"/>
+  <text x="542" y="144" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, monospace" font-size="11" font-weight="bold" fill="#111111">USER</text>
+  <text x="594" y="144" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, monospace" font-size="11" font-weight="bold" fill="#111111">GRN</text>
+  <text x="640" y="144" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, monospace" font-size="11" font-weight="bold" fill="#111111">RED</text>
+  <text x="686" y="144" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, monospace" font-size="11" font-weight="bold" fill="#111111">BLU</text>
+  <text x="734" y="144" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, monospace" font-size="11" font-weight="bold" fill="#111111">L1</text>
+  <text x="778" y="144" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, monospace" font-size="11" font-weight="bold" fill="#111111">L2</text>
+  <text x="822" y="144" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, monospace" font-size="11" font-weight="bold" fill="#111111">L3</text>
+  <text x="866" y="144" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, monospace" font-size="11" font-weight="bold" fill="#111111">L4</text>
+  <!-- Mid Rule -->
+  <line x1="514" y1="154" x2="892" y2="154" stroke="#111111" stroke-width="0.8"/>
 
   <!-- Row 1: USER = 0 -->
-  <rect x="514" y="150" width="376" height="40" fill="#F7F7F7" stroke="#E0E0E0" stroke-width="1"/>
-  <text x="542" y="175" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="12" font-weight="bold" fill="#111111">0</text>
-  <text x="594" y="175" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="12" fill="#111111">1</text>
-  <text x="640" y="175" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="12" fill="#666666">0</text>
-  <text x="686" y="175" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="12" fill="#666666">0</text>
-  <text x="734" y="175" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="12" fill="#666666">0</text>
-  <text x="778" y="175" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="12" fill="#666666">0</text>
-  <text x="822" y="175" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="12" font-weight="bold" fill="#111111">1</text>
-  <text x="866" y="175" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="12" font-weight="bold" fill="#111111">1</text>
+  <text x="542" y="178" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, monospace" font-size="12" font-weight="bold" fill="#111111">0</text>
+  <text x="594" y="178" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, monospace" font-size="12" fill="#111111">1</text>
+  <text x="640" y="178" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, monospace" font-size="12" fill="#777777">0</text>
+  <text x="686" y="178" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, monospace" font-size="12" fill="#777777">0</text>
+  <text x="734" y="178" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, monospace" font-size="12" fill="#777777">0</text>
+  <text x="778" y="178" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, monospace" font-size="12" fill="#777777">0</text>
+  <text x="822" y="178" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, monospace" font-size="12" font-weight="bold" fill="#111111">1</text>
+  <text x="866" y="178" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, monospace" font-size="12" font-weight="bold" fill="#111111">1</text>
 
   <!-- Row 2: USER = 1 -->
-  <rect x="514" y="190" width="376" height="40" fill="#FFFFFF" stroke="#E0E0E0" stroke-width="1"/>
-  <text x="542" y="215" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="12" font-weight="bold" fill="#111111">1</text>
-  <text x="594" y="215" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="12" fill="#111111">1</text>
-  <text x="640" y="215" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="12" fill="#666666">0</text>
-  <text x="686" y="215" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="12" font-weight="bold" fill="#111111">1</text>
-  <text x="734" y="215" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="12" font-weight="bold" fill="#111111">1</text>
-  <text x="778" y="215" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="12" font-weight="bold" fill="#111111">1</text>
-  <text x="822" y="215" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="12" fill="#666666">0</text>
-  <text x="866" y="215" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="12" fill="#666666">0</text>
+  <text x="542" y="210" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, monospace" font-size="12" font-weight="bold" fill="#111111">1</text>
+  <text x="594" y="210" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, monospace" font-size="12" fill="#111111">1</text>
+  <text x="640" y="210" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, monospace" font-size="12" fill="#777777">0</text>
+  <text x="686" y="210" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, monospace" font-size="12" font-weight="bold" fill="#111111">1</text>
+  <text x="734" y="210" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, monospace" font-size="12" font-weight="bold" fill="#111111">1</text>
+  <text x="778" y="210" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, monospace" font-size="12" font-weight="bold" fill="#111111">1</text>
+  <text x="822" y="210" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, monospace" font-size="12" fill="#777777">0</text>
+  <text x="866" y="210" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Mono', Consolas, monospace" font-size="12" fill="#777777">0</text>
+  <!-- Bottom Rule -->
+  <line x1="514" y1="226" x2="892" y2="226" stroke="#111111" stroke-width="1.4"/>
 
   <!-- Note Box -->
-  <rect x="514" y="256" width="376" height="62" fill="#F7F7F7" stroke="#CCCCCC" stroke-width="1"/>
-  <text x="530" y="280" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="bold" fill="#111111">BEHAVIOR SUMMARY</text>
-  <text x="530" y="298" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#666666">BLUE mirrors USER directly; L1/L2 and L3/L4</text>
-  <text x="530" y="312" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#666666">operate as complementary output pairs.</text>
+  <text x="514" y="264" font-family="Cambria, Georgia, 'Times New Roman', serif" font-size="11.5" font-weight="bold" fill="#111111">Remarks.</text>
+  <text x="514" y="284" font-family="Cambria, Georgia, 'Times New Roman', serif" font-size="11.5" fill="#444444">BLUE mirrors USER directly; L1/L2 and L3/L4</text>
+  <text x="514" y="302" font-family="Cambria, Georgia, 'Times New Roman', serif" font-size="11.5" fill="#444444">operate as complementary output pairs.</text>
+
+  <!-- Editorial Double-Rule Footer -->
+  <line x1="28" y1="354" x2="892" y2="354" stroke="#888888" stroke-width="0.6"/>
+  <line x1="28" y1="358" x2="892" y2="358" stroke="#111111" stroke-width="1.2"/>
 </svg>
